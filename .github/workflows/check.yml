@@ -1,0 +1,33 @@
+# Checks a proposed change. It runs code of the pull request nowhere: it only reads its files.
+name: check
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  FERROSKY: v0.3.0
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: new
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: old
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/ferrosky
+          key: ferrosky-${{ env.FERROSKY }}
+      - name: Install the Ferrosky tools
+        run: |
+          command -v ferrosky || cargo install --locked ferrosky \
+            --git https://github.com/acocalypso/ferrosky --tag "$FERROSKY"
+      - run: ferrosky plugin catalog-check new --base old

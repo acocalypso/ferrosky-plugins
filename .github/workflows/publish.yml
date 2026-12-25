@@ -1,0 +1,48 @@
+# Builds and signs the index after a merge and puts it on GitHub Pages.
+name: publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+
+env:
+  FERROSKY: v0.3.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/ferrosky
+          key: ferrosky-${{ env.FERROSKY }}
+      - name: Install the Ferrosky tools
+        run: |
+          command -v ferrosky || cargo install --locked ferrosky \
+            --git https://github.com/acocalypso/ferrosky --tag "$FERROSKY"
+      - name: Build and sign the index
+        env:
+          FERROSKY_PLUGIN_KEY: ${{ secrets.CATALOG_KEY }}
+          FERROSKY_PLUGIN_KEY_PASSWORD: ${{ secrets.CATALOG_KEY_PASSWORD }}
+        run: |
+          mkdir site
+          ferrosky plugin catalog-index . --out site/index.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
