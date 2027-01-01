@@ -1,0 +1,43 @@
+id = "lucky-imaging"
+repository = "https://github.com/acocalypso/ferrosky-lucky-imaging"
+owner = "acocalypso"
+description = "Records videos of the Moon, the Sun and planets with very short exposures."
+categories = ["capture"]
+license = "MPL-2.0"
+publicKey = "RWSnz4BicLdf7FTnRkFWjrvn4LpO1uBA+WHllyZLctdX3839zl8sUcrw"
+official = false
+
+[[releases]]
+version = "0.2.3"
+ferrosky = ">=0.2.18"
+protocol = 1
+
+[[releases.assets]]
+target = "aarch64-apple-darwin"
+url = "https://github.com/acocalypso/ferrosky-lucky-imaging/releases/download/v0.2.3/lucky-imaging-0.2.3-aarch64-apple-darwin.tar.gz"
+sha256 = "ab1de1c159fe11532883e73464408c4e5ccc61d086a2f21cc179ed70833feadc"
+size = 3174185
+
+[[releases.assets]]
+target = "aarch64-unknown-linux-gnu"
+url = "https://github.com/acocalypso/ferrosky-lucky-imaging/releases/download/v0.2.3/lucky-imaging-0.2.3-aarch64-unknown-linux-gnu.tar.gz"
+sha256 = "39c75f5ce877101712a56f80c43890701cce9b39861c710c15cb818c8a5fed4a"
+size = 3209749
+
+[[releases.assets]]
+target = "x86_64-apple-darwin"
+url = "https://github.com/acocalypso/ferrosky-lucky-imaging/releases/download/v0.2.3/lucky-imaging-0.2.3-x86_64-apple-darwin.tar.gz"
+sha256 = "046e78bb32a220d53fa612914a00a8b4ae9210aa4cf37dfb9b789b84b2445232"
+size = 3368672
+
+[[releases.assets]]
+target = "x86_64-pc-windows-msvc"
+url = "https://github.com/acocalypso/ferrosky-lucky-imaging/releases/download/v0.2.3/lucky-imaging-0.2.3-x86_64-pc-windows-msvc.zip"
+sha256 = "66ad635efe7d48e2cacdfef445c24fd0b72da907cb50591f04df4b64aa709d13"
+size = 3232867
+
+[[releases.assets]]
+target = "x86_64-unknown-linux-gnu"
+url = "https://github.com/acocalypso/ferrosky-lucky-imaging/releases/download/v0.2.3/lucky-imaging-0.2.3-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "47cfaf4e813ed2ea0400795f2560d045e8260e5169306ac90cb2df3acde2cb86"
+size = 3485839
