@@ -12,7 +12,7 @@ concurrency:
   group: publish
 
 env:
-  FERROSKY: v0.3.0
+  FERROSKY: v0.2.59
 
 jobs:
   publish:
@@ -24,17 +24,13 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cargo/bin/ferrosky
-          key: ferrosky-${{ env.FERROSKY }}
-      - name: Install the Ferrosky tools
+      - name: Get the Ferrosky tools
         run: |
-          command -v ferrosky || cargo install --locked ferrosky \
-            --git https://github.com/acocalypso/ferrosky --tag "$FERROSKY"
+          curl -fsSL --retry 3 "https://github.com/acocalypso/ferrosky/releases/download/$FERROSKY/ferrosky-${FERROSKY#v}-linux-x86_64.tar.gz" |
+            sudo tar -xz -C /usr/local/bin --strip-components 2 "ferrosky-${FERROSKY#v}-linux-x86_64/bin/ferrosky"
       - name: Build and sign the index
         env:
           FERROSKY_PLUGIN_KEY: ${{ secrets.CATALOG_KEY }}
@@ -42,7 +38,7 @@ jobs:
         run: |
           mkdir site
           ferrosky plugin catalog-index . --out site/index.json
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
